@@ -8,3 +8,4 @@
   * [STM8 Ports] (STM8 Ports)
 * [Releases] (Releases)
 * [Documentation] (Documentation)
+* [Development rules] (Development rules)
