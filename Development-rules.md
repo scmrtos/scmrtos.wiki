@@ -1,76 +1,75 @@
-# Branching
+# Ведение проекта
 
-## Quick legend
+## Термины и условные обозначения
 
-| Branch       |  Description  |
+| Название     |  Описание     |
 |--------------|---------------|
-| master       | Stable version. Contains releases ONLY. |
-| develop      | Development version. Current stable version, which adopts new features from feature-branches. |
-| feature-xxx  | Feature branches.  |
-| hotfix-xxx   | Hotfix branches.   |
+| master       | Стабильная ветка, содержит ТОЛЬКО релизы |
+| develop      | Главная ветка разработки, содержит работоспособные состояния проекта |
+| fb- feature-|  Ветка развития (feature branch). Ветки с таким префиксом являются основными, в которых ведётся разработка  новых возможностей  |
+| hfix- hotfix-| Ветка правок (hotfix branch). Ветки для исправления ошибок и других срочных правок  |
 
-## Main Branches
+## Главные ветки
 
-The main repository will always hold two branches:
+Репозиторий содержит две постоянные ветки:
 
 * `master`
 * `develop`
 
-The `master` branch is release-only branch. No development allowed in `master` branch. All development should be performed in feature branches and then merged to `develop` branch. When `develop` branch became stable, release can be created. Each release is tagged.
+Ветка `master` предназначена только для публикации релизов, т.е. оттестированных целостных состояний проекта. Ведение разработки - т.е. создания "черновых" рабочих фиксаций - в ветке `master` не допускается.
 
-Consider `master` branch to always represent the latest code deployed to production. During day to day development, the `master` branch will not be interacted with.
+Ветка `develop` также не предназначена для ведения непосредственно в ней разработки, она, так же как и `master`, содержит только целостные состояния, каждое из которых как минимум может быть собрано без ошибок. Как правило, фиксации ветки `develop` представляют собой "комиты слияния" (см ниже) из других веток, которые добавляют новые возможности и/или вносят какие-либо правки.
 
-When the source code in the `develop` branch is stable and has been deployed, all of the changes will be merged into `master` and tagged with a release number.
+Основное отличие ветки `develop` от ветки `master` состоит в том, что уровень стабильности ("оттестированности") в ветке `develop` ниже, её состояние соответствует beta версии проекта. Фиксации ветки `develop`, которые признаны достаточно стабильными для релиза, сливаются в ветку `master`.
 
-## Supporting Branches
+Такой подход даёт возможность свободно работать с проектом во вспомогательных ветках (см ниже), не опасаясь что-либо "сломать", при этом всегда под рукой и стабильный релиз `master`, и оперативная разработка `develop`.
 
-Supporting branches are used to aid parallel development between team members, ease tracking of features, and to assist in quickly fixing live production problems. Unlike the main branches, these branches always have a limited life time, since they will be removed eventually.
+## Рабочие ветки
 
-The different types of branches we may use are:
+Рабочие ветки являются относительно короткоживущими и предназначены для проведения в них всех основных изменений частей проекта. Как правило, это ветки, в которых разрабатывается что-то новое (feature branches) и ветки, в которых ведутся правки (hotfix branches).
 
-* Feature branches
-* Bug branches
-* Hotfix branches
+Типичная схема работы с ветками такова (предполагается, что текущее, более-менее стабильное, состояние проекта зафиксировано в ветке `develop`): при возникновении необходимости или желания что-либо делать с кодом (разрабатывать новую функциональность, править ошибку, поэкспериментировать и т.д.) создаётся новая ветка, в ней спокойно ведётся вся работа, по завершении работы результат сливается обратно в ветку, от которой было сделано это временное ответвление, после чего временная ветка удаляется.
 
-Each of these branches have a specific purpose and are bound to strict rules as to which branches may be their originating branch and which branches must be their merge targets. Each branch and its usage is explained below.
+Таким образом, эта схема позволяет в любой момент делать что угодно с кодом, не опасаясь что-либо потерять, и иметь возможность в любой момент практически мгновенно переключиться на любую стабильную фиксацию. Второе достоинство состоит в том, что выстраивается достаточно красивая история разработки: на графе лога отчётливо видны этапы в виде цепочек фиксаций, слитых в основную ветку.
 
-### Feature Branches
+Основные типы рабочих веток:
 
-Feature branches are used when developing a new feature or enhancement which has the potential of a development lifespan longer than a single deployment. When starting development, the deployment in which this feature will be released may not be known. No matter when the feature branch will be finished, it will always be merged back into the `develop` branch.
+* Ветка развития (Feature Branch)
+* Ветка правок (Hotfix Branch)
 
-During the lifespan of the feature development, the lead should watch the `develop` branch (network tool or branch tool in GitHub) to see if there have been commits since the feature was branched. Any and all changes to `develop` should be merged into the feature before merging back to `develop`; this can be done at various times during the project or at the end, but time to handle merge conflicts should be accounted for.
+Рекомендуется при создании ветки давать её имя, состоящее из префикса, отражающего функциональную направленность ветки. Например, для веток развития (feature branches) префиксом может быть fb-, а для правок - hfix-. Поскольку рабочие ветки часто не покидают локальных репозиториев разрабочтиков, а если и покидают (т.е. публикуются на удалённом публичном сервере), то "живут" там относительно недолго, каких-то жёстких правил в отношении их именования нет, а указанные префиксы - это совет-рекомендация, и разработчик сам решает, как ему их именовать.
 
-* Must branch from: `develop`
-* Must merge back into: `develop`
-* Branch naming convention: `feature-xxx`, where xxx is any descriptive text
+Технически оба типа веток создаются и завершаются одинаково [типовой вариант] - от ветки `develop`.
 
-#### Working with a feature branch
+### Пример использования рабочей ветки
 
-If the branch does not exist yet (check with the Lead), create the branch locally and then push to GitHub. A feature branch should always be 'publicly' available. That is, development should never exist in just one developer's local branch.
+Пусть текущее состояние рабочей директории соответствует фиксации в ветке `develop`. Требуется добавить какую-то новую функциональность в проект. Для этого первым шагом создаётся новая ветка на основе текущей ветки (фиксации):
 
 ```
-$ git checkout -b feature-xxx develop               // creates a local branch for the new feature
-$ git push origin feature-xxx                       // makes the new feature remotely available
+$ git checkout -b fb-xxx         // создать новую ветку с именем fb-xxx
 ```
 
-Periodically, changes made to `develop` (if any) should be merged back into your feature branch.
+Если ветка используется для совместной работы либо по какой-то причине хочется сделать её публичной, можно отправить её на удалённый сервер:
 
 ```
-$ git merge develop                                  // merges changes from develop into feature branch
+$ git push -u origin fb-xxx      // опубликовать ветку на удалённом сервере
 ```
 
-When development on the feature is complete, the developer should merge changes into `develop` and then make sure the remote branch is deleted.
+Далее производится обычная работа над кодом, фиксируются все необходимые изменения, и когда работа завершена, т.е. новая функциональность готова к тому, чтобы быть включенной в основную ветку разработки, делается слияние:
 
 ```
-$ git checkout develop                               // change to the master branch  
-$ git merge --no-ff feature-xxx                      // makes sure to create a commit object during merge
-$ git push origin develop                            // push merge changes
-$ git push origin :feature-xxx                       // deletes the remote branch
+$ git checkout develop           // переключение на ветку develop
+$ git merge --no-ff fb-xxx       // слияние, опция --no-ff нужна, чтобы возник комит слияния
+$ git push origin develop        // публикация результата
 ```
-# Commit messages
 
-Commit message should be in the following format:
+Если не указать опцию --no-ff (no fast-forward), то git сделает слияние по схеме "перемотка" (fast-forward) - как бы встроит фиксации из рабочей ветки в develop, а это не то, что нужно. Для более чёткой и красивой истории хочется видеть этапность на графе лога, поэтому слияние нужно проводить так, чтобы образовался так называемый комит слияния - отдельная фиксация, имеющая двух предков (из каждой сливаемой ветки).
 
+Дополнительно команде `merge` можно указать опцию `-e`, которая вызовет текстовый редактор для написания комментария, без этой опции слияние пройдёт с автоматическим комментарием "Merge branch xxx".
+
+# Комментарий при создании фиксации
+
+Комментарий при создании фиксации должен иметь следущий формат:
 ```
 add feature xxx to yyy
 
@@ -83,20 +82,24 @@ Max line length is ~80 symbols.
 Message can contain more than one paragraph.
 ```
 
-first line of the commit message .
+Первая строка комментария:
 
+* должна быть коротким описанием желательно не длиннее 50 символов;
+* может начинаться со строчной (предпочтительно) или заглавной буквы;
+* должна описывать фиксируемые изменения в императивном стиле, например "make xyzzy do frotz" вместо "[This patch] makes xyzzy do frotz";
 
-The first line of commit message:
-* should be a short description (50 characters is the soft limit);
-* should start with small letter;
-* should describe your changes in imperative mood, e.g. "make xyzzy do frotz"
-instead of "[This patch] makes xyzzy do frotz";
+Если комментарий должен быть более подробным, чем это может быть выражено одной строкой, то ниже обязательно через пустую строку можно написать подробный текст комментария. Текст пишется в произвольной форме, длину строк желательно делать не более 80 символов, допускаются списки, в т.ч. маркированные (начинающиеся с символов "*", "-") или нумерованные. 
 
-to do frotz", as if you are giving orders to the codebase to change
-its behaviour.  Try to make sure your explanation can be understood
-without external resources. Instead of giving a URL to a mailing list
-archive, summarize the relevant points of the discussion.
+Пустая строка между первой строкой комментария и его расширенной частью (при наличии оной) нужна для аккуратного отображения комментариев при выводе лога в режиме комментариев в одну строку, например:
 
+```
+git log --oneline
+```
+или используя другие опции:
 
+```
+--pretty=format
+--decorate --format=format:...
+```
 
 # Coding conventions
