@@ -1,2 +1,2 @@
-[[Russian]]
+[[Руководство по scmRTOS]]
 [[English]]
