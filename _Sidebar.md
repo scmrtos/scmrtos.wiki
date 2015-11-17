@@ -1,4 +1,5 @@
 * [Home] (Home)
+* [Documentation] (Documentation)
 * [Ports] (Ports)
   * [MSP430 Ports] (MSP430 Ports)
   * [AVR Ports] (AVR Ports)
@@ -7,5 +8,4 @@
   * [Cortex-Mx Ports] (Cortex-Mx Ports)
   * [STM8 Ports] (STM8 Ports)
 * [Releases] (Releases)
-* [Documentation] (Documentation)
 * [Development rules] (Development rules)
