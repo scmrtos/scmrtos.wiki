@@ -25,7 +25,7 @@ Target-specific part describes target processor-specific and toolkit-dependent f
 
 Target-specific sources located at `port/PortName` subdirectory where `PortName` descends from target processor and cross-compiler names.
 
-Directories `core` and `port` are placed to `scmRTOS` directory [1](#footnote1).
+Directories `core` and `port` are placed to `scmRTOS` directory  <sup>[1](#footnote1)</sup>.
 
 ###Project-specific part
 
